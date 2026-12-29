@@ -68,7 +68,7 @@ Parent issue:
 <one or two sentences>
 
 ## Spec
-<link to the feature folder on the branch, and to the change request>
+<link to the feature folder at the approved commit, which outlives the branch, and to the change request>
 
 ## Approach
 <approach, lasting decisions, risks>
