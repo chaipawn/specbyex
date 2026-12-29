@@ -5,32 +5,28 @@ The reader is a person deciding whether the behavior is right. The runner is sec
 ## Shape
 
 ```gherkin
-Feature: Free delivery
-  VIP customers are offered free delivery on books, to encourage repeat orders.
+Feature: Appointment cancellation
+  Patients can cancel appointments themselves, so the clinic can fill the slot with someone else.
 
-  Rule: VIP customers get free delivery on 5 or more books
+  Rule: Cancelling costs $20 with less than 24 hours' notice, and is free otherwise
 
-    Scenario Outline: The offer depends on the number of books
-      Given a VIP customer with <books> books in the cart
-      When they check out
-      Then free delivery is <offer>
+    Scenario Outline: The fee depends on the notice given
+      Given a patient whose appointment starts in <notice> hours
+      When they cancel the appointment
+      Then they are charged <fee>
 
       Examples:
-        | books | offer       |
-        | 4     | not offered |
-        | 5     | offered     |
+        | notice | fee |
+        | 23     | $20 |
+        | 24     | $0  |
 
-    Scenario: Regular customers pay for delivery
-      Given a regular customer with 5 books in the cart
-      When they check out
-      Then free delivery is not offered
+  Rule: Cancelling is free at any time once the clinic has rescheduled the appointment
 
-  Rule: The offer applies only when the cart holds nothing but books
-
-    Scenario: A fridge in the cart removes the offer
-      Given a VIP customer with 5 books and a fridge in the cart
-      When they check out
-      Then free delivery is not offered
+    Scenario: A late cancellation is free after the clinic reschedules
+      Given a patient whose appointment starts in 2 hours
+      And the clinic has rescheduled the appointment
+      When they cancel the appointment
+      Then they are charged $0
 ```
 
 - One `.feature` file per capability, one `Rule` per business rule, stated so it can be true or false.
@@ -41,9 +37,9 @@ Feature: Free delivery
 
 | Instead of | Write |
 |---|---|
-| `When I click "#checkout-btn"` | `When they check out` |
+| `When I click "#cancel-btn"` | `When they cancel the appointment` |
 | `Then the API returns 403` | `Then they are told they lack permission` |
-| `Then the orders table has 1 row` | `Then the order appears in their history` |
+| `Then the appointments table has 0 rows` | `Then the appointment is gone from their schedule` |
 
 An HTTP status or field name belongs in a scenario only when the API itself is the product and its callers are the readers.
 
@@ -54,7 +50,7 @@ Each scenario:
 - [ ] Illustrates its `Rule`, and would fail if that rule were broken
 - [ ] Has one `When`: one behavior
 - [ ] Has a `Then` that someone outside the system could observe
-- [ ] Uses exact values: "5 books", "3 days", rather than "many" or "soon"
+- [ ] Uses exact values: "24 hours", "$20", rather than "many" or "soon"
 - [ ] Mentions only details that affect the outcome
 - [ ] Stands alone, in any order
 - [ ] Has a title that says what makes it different, unique in the file: some runners silently drop duplicates

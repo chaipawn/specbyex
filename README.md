@@ -4,8 +4,6 @@ Agent skills for building software from **living, executable specifications**.
 
 You approve the behavior once, as concrete examples. Your AI agent builds from those same examples and is checked against them, so you review the spec and its acceptance tests in one place.
 
-The name is short for *Specification by Example*.
-
 ## Workflow
 
 | Skill | What it does | Your part |
@@ -74,7 +72,3 @@ This is an early draft.
 - Each skill was tried separately on small sample projects, in JavaScript with Cucumber or Python with pytest-bdd. The full sequence has not been tried on one feature.
 - Creating real pull requests and issues, and providers other than GitHub, are untested.
 - Skills guide an agent but cannot force it. Protect your main branch, run the scenarios in CI, and review changes to `.feature` files.
-
-## Credits
-
-Inspired by *Specification by Example* by Gojko Adzic (Manning, 2011). This project is not affiliated with or endorsed by the author or publisher.

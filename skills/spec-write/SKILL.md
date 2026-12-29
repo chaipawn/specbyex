@@ -29,8 +29,8 @@ Done when the user has confirmed a one- or two-sentence goal.
 
 Interview the user **one question at a time**. Put a concrete example in each question, say which answer you recommend, and give the reason:
 
-> A VIP customer has 5 books and a fridge in the cart. Is delivery free?
-> I recommend no: the offer covers books, and shipping a fridge is expensive.
+> The clinic reschedules an appointment, and the patient cancels it 2 hours before it starts. Do they pay the $20 late fee?
+> I recommend no: the clinic caused the change, and charging for it would cost trust.
 
 Look up facts in the code or docs yourself. Bring the user decisions only.
 
