@@ -57,7 +57,7 @@ Each scenario:
 - [ ] Uses exact values: "5 books", "3 days", rather than "many" or "soon"
 - [ ] Mentions only details that affect the outcome
 - [ ] Stands alone, in any order
-- [ ] Has a title that says what makes it different
+- [ ] Has a title that says what makes it different, unique in the file: some runners silently drop duplicates
 
 The file:
 

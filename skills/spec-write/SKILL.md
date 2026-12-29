@@ -62,7 +62,7 @@ Done when every rule and example agreed in step 3 appears exactly once.
 
 ## 5. Check the spec
 
-- Parse every `.feature` file with the project's Gherkin runner in dry-run mode, or with any Gherkin parser when there is no runner. If you could not parse them, say so in step 6.
+- Run **Check specs** from `docs/specbyex.md`, or any Gherkin parser when that file is missing. The scenario count must match what you wrote: a misspelled keyword passes as description text and drops its scenario. If you could not run a check, say so in step 6.
 - Reread each scenario against the checklist in [GHERKIN.md](GHERKIN.md) and fix what fails.
 
 ## 6. Ask for approval, then stop

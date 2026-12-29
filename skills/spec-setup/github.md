@@ -1,0 +1,12 @@
+GitHub, using the `gh` CLI. A change request is a pull request.
+
+- **Open a draft change request**: `git push -u origin <branch>`, then `gh pr create --draft --title "<title>" --body-file <file>`
+- **Read a change request**: `gh pr view <number> --comments`
+- **Update its description**: `gh pr edit <number> --body-file <file>`
+- **Comment on it**: `gh pr comment <number> --body-file <file>`
+- **Mark it ready for review**: `gh pr ready <number>`
+- **Create an issue**: `gh issue create --title "<title>" --body-file <file>`
+- **Create a task under a parent issue**: add `--parent <number>`, and `--blocked-by <numbers>` when it depends on other tasks
+- **Read an issue**: `gh issue view <number> --comments`
+- **Close a task**: `gh issue close <number>`
+- **Close the parent issue on merge**: put `Closes #<number>` in the change request description
