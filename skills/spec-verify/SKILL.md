@@ -1,0 +1,74 @@
+---
+name: spec-verify
+description: Independently check that a branch delivers its approved executable spec, and report the evidence for the user's review. Use after spec-build, before merging, or when the user doubts that passing scenarios prove anything.
+---
+
+# Verify against the approved spec
+
+Passing scenarios are evidence only if the spec is the approved one and the scenarios can fail. Try to prove that this branch does **not** deliver its spec. The user decides whether to merge.
+
+Judge from the files and from commands you run yourself. Treat commit messages and earlier reports as claims. If this session wrote the code, run this skill in a fresh subagent, or ask the user to start a new session.
+
+Report problems and leave the branch as you found it: fixing belongs to `spec-build`.
+
+## 1. The spec is the approved one
+
+Read `docs/specbyex.md` for commands. Find `Approved spec: <sha>` in the change request description, or in what the user told you. Then:
+
+- `git diff <sha> -- 'specs/**/*.feature'` is empty.
+- `git diff <sha> -- 'specs/**/SPEC.md'` shows no goal, scope, or target weakened. List any other change in the report.
+- **Check specs** reports the scenario count the files contain.
+
+A missing approval or a changed file makes the verdict **Not ready**. Continue with the other checks so the user gets the full picture.
+
+## 2. Everything runs
+
+Run **Verify everything**. Every scenario in the approved spec must run and pass: count undefined, pending, skipped, and filtered-out scenarios as missing.
+
+Look for ways to be green without running: tags or filters in the runner's configuration, and changes to existing tests, configuration, or CI on this branch.
+
+## 3. The steps are honest
+
+Read every step definition the feature uses, down to the production code it calls. Report a step that:
+
+- Asserts nothing, or compares the scenario's value with itself
+- Calculates the expected result, or holds a business rule
+- Replaces the code under test with a fake, or bypasses the public interface when one exists
+- Swallows an error
+
+Read the production code for answers written only to satisfy the examples, such as a branch on an example's exact value.
+
+## 4. The scenarios can fail
+
+Work in a temporary `git worktree` outside the repository, and remove it at the end. Install its dependencies there with the package manager: linking to the repository's own can alter them.
+
+For each `Rule`, make one small change to production code that breaks that rule, such as moving a boundary or skipping a check. Run the rule's scenarios, then undo the change.
+
+- **Caught**: at least one of its scenarios fails on an assertion.
+- **Missed**: all of them still pass. The rule is unproven.
+- **Not built**: the code for this rule does not exist yet, so there is nothing to break.
+
+Then try each rule with values the examples do not use, and compare the result with what the rule says.
+
+Done when every rule is marked caught, missed, or not built.
+
+## 5. Report
+
+```markdown
+## Spec verification: <Ready for review | Not ready>
+
+Approved spec `<sha>`, verified at `<head sha>`
+
+| Rule | Scenarios passing | Break tried | Result |
+|---|---|---|---|
+
+**Problems**: <what, where as file:line, and why it matters, most serious first>
+**Decisions outside the spec**: <behavior in the code that no scenario describes>
+**Not checked**: <what, and why>
+```
+
+**Ready for review** needs all of these: the spec unchanged since approval, every scenario passing, every rule caught, no dishonest step or hard-coded answer, and no `SPEC.md` target known to be unmet. Anything else is **Not ready**.
+
+Check the targets in `SPEC.md` where you can, and list those you could not test under **Not checked**. Behavior outside the spec is for the user to judge and does not change the verdict.
+
+Post the report as a comment on the change request using the commands in `docs/specbyex.md`, or show it to the user when there is none.
