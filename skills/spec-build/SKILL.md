@@ -66,7 +66,7 @@ Building often exposes a missing rule, a contradiction, or an example that canno
 - The change you propose, as Gherkin
 - What happens if the spec stays as it is
 
-Wait for their decision. After an approved change, commit the `.feature` file alone and record its commit as the new `Approved spec`.
+Wait for their decision. After an approved change, commit the `.feature` file alone, record its commit as the new `Approved spec`, and update the spec link in the parent issue when there is one.
 
 ## Report
 

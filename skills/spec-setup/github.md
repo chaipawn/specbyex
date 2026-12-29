@@ -8,5 +8,6 @@ GitHub, using the `gh` CLI. A change request is a pull request.
 - **Create an issue**: `gh issue create --title "<title>" --body-file <file>`
 - **Create a task under a parent issue**: add `--parent <number>`, and `--blocked-by <numbers>` when it depends on other tasks
 - **Read an issue**: `gh issue view <number> --comments`
+- **Update an issue's description**: `gh issue edit <number> --body-file <file>`
 - **Close a task**: `gh issue close <number>`
 - **Close the parent issue on merge**: put `Closes #<number>` in the change request description
