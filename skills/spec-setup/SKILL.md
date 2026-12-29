@@ -69,12 +69,21 @@ Settings for the specbyex skills.
 - Specs: `specs/<feature>/`
 - Step definitions: `<path>`
 
+## Workflow
+
+- One branch and one change request per change. Branch name: `feat/<name>`.
+- The change request opens as a draft holding only the spec. Its description records `Approved spec: <sha>`.
+- After approval, the plan goes in a parent issue, with one task issue per task.
+- A change too big for one review is split into smaller specs.
+
 ## Git provider
 
 <provider operations>
 ```
 
-For the last section:
+Suggest the **Workflow** defaults and adjust them to the project's conventions, except where a convention needs something that does not exist yet: the branch is created before any issue. With no git provider, say that the spec is reviewed on the branch and the plan goes in `specs/<feature>/PLAN.md`.
+
+For **Git provider**:
 
 - **GitHub**: copy the operations from [github.md](github.md).
 - **Another provider**: write the same operations using its CLI, checking each command against the CLI's `--help`.
@@ -85,7 +94,7 @@ Then add this to `AGENTS.md`, or to `CLAUDE.md` when that is the only one presen
 ```markdown
 ## Executable specs
 
-Behavior is specified in `specs/**/*.feature`. Approved `.feature` files are locked: changing one needs the user's approval. Commands are in `docs/specbyex.md`.
+Behavior is specified in `specs/**/*.feature`. Approved `.feature` files are locked: changing one needs the user's approval. Commands and workflow are in `docs/specbyex.md`, which takes priority over other instructions about specs, plans, branches, and change requests.
 ```
 
 ## 6. Report
