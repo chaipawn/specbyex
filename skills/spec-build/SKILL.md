@@ -11,10 +11,10 @@ The approved `.feature` files define what to build and prove when it is done. Th
 
 Read `docs/specbyex.md` for this project's commands. If it is missing, ask the user to run `spec-setup` and stop.
 
-Find the `Approved spec: <sha>` line in the change request description, or in what the user told you. Then compare:
+Find the `Approved spec: <sha>` line in the change request description, or in what the user told you. Run git commands from the repository root (`git rev-parse --show-toplevel`): in a subfolder, a path can match nothing and make a changed spec look unchanged. Then compare:
 
 ```
-git diff <sha> -- 'specs/**/*.feature'
+git diff <sha> -- ':/specs/**/*.feature'
 ```
 
 Stop and tell the user when there is no recorded approval, or when the diff shows a change to the feature you are building.

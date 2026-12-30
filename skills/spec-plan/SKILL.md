@@ -11,7 +11,9 @@ This skill ends when the approved plan is recorded. Building belongs to `spec-bu
 
 ## 1. Confirm the approval
 
-Read `docs/specbyex.md` for this project's commands. Find `Approved spec: <sha>` in the change request description, or in what the user told you, and check that `git diff <sha> -- 'specs/**/*.feature'` is empty for this feature.
+Read `docs/specbyex.md` for this project's commands. Run git commands from the repository root (`git rev-parse --show-toplevel`): in a subfolder, a path can match nothing and make a changed spec look unchanged.
+
+Find `Approved spec: <sha>` in the change request description, or in what the user told you, and check that `git diff <sha> -- ':/specs/**/*.feature'` is empty for this feature.
 
 With no approval, or a changed spec, tell the user and stop.
 

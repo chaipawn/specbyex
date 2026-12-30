@@ -13,13 +13,15 @@ Report problems and leave the branch as you found it: fixing belongs to `spec-bu
 
 ## 1. The spec is the approved one
 
-Read `docs/specbyex.md` for commands. Find `Approved spec: <sha>` in the change request description, or in what the user told you. When there is a change request, its latest commit must be the one you are verifying.
+Read `docs/specbyex.md` for commands. Run git commands from the repository root (`git rev-parse --show-toplevel`): in a subfolder, a path can match nothing and make a changed spec look unchanged.
+
+Find `Approved spec: <sha>` in the change request description, or in what the user told you. When there is a change request, its latest commit must be the one you are verifying.
 
 Fetch, then list the spec files this branch is responsible for. `<main>` is the up-to-date main branch, such as `origin/main`:
 
 ```
-git diff --name-only <main>...<sha> -- specs/
-git diff --name-only <main>...HEAD -- specs/
+git diff --name-only <main>...<sha> -- ':/specs/'
+git diff --name-only <main>...HEAD -- ':/specs/'
 ```
 
 The first lists what was approved, the second what the branch changes now. Using the files in either list, so that changes merged from the main branch do not count:
