@@ -55,10 +55,12 @@ Read the production code for answers written only to satisfy the examples, such 
 
 Work in a temporary `git worktree` outside the repository, and remove it at the end. Install its dependencies there with the package manager: linking to the repository's own can alter them.
 
-For each `Rule`, make one small change to production code that breaks that rule, such as moving a boundary or skipping a check. Run the rule's scenarios, then undo the change.
+Before breaking anything, run the feature's scenarios there. A scenario that already fails cannot show that a break was caught. When one that passed in step 2 fails here, find what the worktree lacks, often a git-ignored file such as `.env`. Supply test values, never production ones, and list them under **Not checked**. If it still fails, report it under **Problems**, and do not count it as catching a break.
 
-- **Caught**: at least one of its scenarios fails on an assertion.
-- **Missed**: all of them still pass. The rule is unproven.
+For each `Rule`, make one small change to production code that breaks that rule, such as moving a boundary or skipping a check. Run the rule's scenarios, then undo the change and check that they pass again.
+
+- **Caught**: at least one of its scenarios passed before the break and fails on an assertion because of it.
+- **Missed**: none of them does. The rule is unproven.
 - **Not built**: the code for this rule does not exist yet, so there is nothing to break.
 
 Then try each rule with values the examples do not use, and compare the result with what the rule says.
