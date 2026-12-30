@@ -15,7 +15,7 @@ Report problems and leave the branch as you found it: fixing belongs to `spec-bu
 
 Read `docs/specbyex.md` for commands. Run git commands from the repository root (`git rev-parse --show-toplevel`): in a subfolder, a path can match nothing and make a changed spec look unchanged.
 
-Find `Approved spec: <sha>` in the change request description, or in what the user told you. When there is a change request, its latest commit must be the one you are verifying.
+Find `Approved spec: <sha>` in the change request description, or in what the user told you. When there is a change request, its latest commit must be the one you are verifying. When git cannot find `<sha>`, run `git fetch origin <sha>`: a plain fetch skips a commit that is on no branch. If it is still missing, treat it as no approval. Never record another commit in its place unless the user approves the spec again.
 
 Fetch, then list the spec files this branch is responsible for. `<main>` is the up-to-date main branch, such as `origin/main`:
 
@@ -24,19 +24,24 @@ git diff --name-only <main>...<sha> -- ':/specs/'
 git diff --name-only <main>...HEAD -- ':/specs/'
 ```
 
-The first lists what was approved, the second what the branch changes now. Using the files in either list, so that changes merged from the main branch do not count:
+The first lists what was approved, the second what the branch changes now. If neither contains a `.feature` file, there is nothing to compare: ask the user which features to verify, and use their files.
+
+Using the files in either list, so that changes merged from the main branch do not count:
 
 - `git diff <sha> -- <.feature files>` is empty.
 - `git diff <sha> -- <SPEC.md files>` shows no goal, scope, or target weakened. List any other change in the report.
 - **Check specs** reports the scenario count the files contain.
 
-Also check that the branch contains the latest main branch: `git merge-base --is-ancestor <main> HEAD` succeeds.
+Also check the branch itself:
+
+- It contains the latest main branch: `git merge-base --is-ancestor <main> HEAD` succeeds.
+- Everything is committed: `git status --porcelain` is empty. Otherwise list the files, because step 2 runs on the working folder and they can make a broken branch pass.
 
 Record each problem and continue with the other checks, so the user gets the full picture.
 
 ## 2. Everything runs
 
-Run **Verify everything**. Every scenario in the approved spec must run and pass: count undefined, pending, skipped, and filtered-out scenarios as missing.
+Run **Verify everything**. It must pass, and every scenario in the approved spec must run and pass. Count undefined, pending, skipped, and filtered-out scenarios as missing.
 
 Look for ways to be green without running: tags or filters in the runner's configuration, and changes to existing tests, configuration, or CI on this branch.
 
@@ -57,11 +62,13 @@ Work in a temporary `git worktree` outside the repository, and remove it at the 
 
 Before breaking anything, run the feature's scenarios there. A scenario that already fails cannot show that a break was caught. When one that passed in step 2 fails here, find what the worktree lacks, often a git-ignored file such as `.env`. Supply test values, never production ones, and list them under **Not checked**. If it still fails, report it under **Problems**, and do not count it as catching a break.
 
-For each `Rule`, make one small change to production code that breaks that rule, such as moving a boundary or skipping a check. Run the rule's scenarios, then undo the change and check that they pass again.
+For each `Rule`, make one small change to production code that breaks that rule, such as moving a boundary or skipping a check. Check that `git diff` shows it. Run the rule's scenarios, then undo the change and check that they pass again.
 
 - **Caught**: at least one of its scenarios passed before the break and fails on an assertion because of it.
-- **Missed**: none of them does. The rule is unproven.
+- **Missed**: none of them does, although the break ran or no scenario reaches the rule's code. The rule is unproven.
 - **Not built**: the code for this rule does not exist yet, so there is nothing to break.
+
+Before marking a rule missed, make the changed line raise an error and run its scenarios again. If they still pass, the break never ran. Find out whether they run old code, such as a cached build, run different code, or never reach that line. Fix the cause or move the break, then try again.
 
 Then try each rule with values the examples do not use, and compare the result with what the rule says.
 
@@ -84,11 +91,11 @@ Approved spec `<sha>`, verified at `<head sha>`
 
 **Ready for review** needs all of these. Anything else is **Not ready**:
 
-- An approval is recorded.
+- An approval is recorded, and git can find its commit.
 - The `.feature` files are unchanged since approval, and no goal, scope, or target in `SPEC.md` is weakened.
-- Every commit is pushed, when there is a change request.
+- Everything is committed, and pushed when there is a change request.
 - The branch contains the latest main branch.
-- Every scenario passes.
+- **Verify everything** passes, and every scenario ran and passed.
 - Every rule is caught.
 - No step is dishonest, and no answer is hard-coded.
 - No `SPEC.md` target is known to be unmet.

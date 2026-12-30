@@ -17,6 +17,8 @@ Find the `Approved spec: <sha>` line in the change request description, or in wh
 git diff <sha> -- ':/specs/**/*.feature'
 ```
 
+When git cannot find `<sha>`, run `git fetch origin <sha>`: a plain fetch skips a commit that is on no branch. If it is still missing, treat it as no approval. Never record another commit in its place unless the user approves the spec again.
+
 Stop and tell the user when there is no recorded approval, or when the diff shows a change to the feature you are building.
 
 Done when you hold an approved commit and the diff for this feature is empty.
@@ -27,15 +29,23 @@ A task names the scenarios it delivers. Without a plan, treat each `Rule` as a t
 
 With a plan, read the task and what it depends on. Take it only when every task it depends on is done. Otherwise tell the user which one comes first, and stop.
 
+`git status --porcelain` must be empty, because half-built work would count as already working. Otherwise list the files, ask the user whether they are unfinished work on this spec, and wait. Delete them only if the user says so.
+
+- **Unfinished work on this spec**: treat it as a draft. Leave the scenarios it covers out of the baseline, and see each one fail in step 3. Parts that belong to later tasks stay uncommitted until then, without asking again.
+- **Anything else**: the user decides what happens to it before you continue.
+
 Run the scenarios once and note which pass now. That is your baseline.
 
-Done when you can list this task's scenarios and nothing it depends on is still open.
+Done when you can list this task's scenarios, nothing it depends on is still open, and every uncommitted file is accounted for.
 
 ## 3. Red
 
-Write the step definitions for this task's scenarios, then run them. Each must fail because **the behavior is missing**: an assertion that does not hold, or a call the system does not support yet. A failure from a typo, bad setup, or an undefined step does not count.
+Take the task's scenarios one at a time through steps 3 and 4. A `Scenario Outline` counts as one, and is red when at least one of its rows is.
 
-A scenario that passes before you write code needs an explanation: either the behavior already exists, or the steps check nothing. Find out which.
+Write the scenario's step definitions, then run it. It is red only when its `Then` fails on an assertion because **the behavior is missing**. A failure from a typo, bad setup, or an undefined step does not count.
+
+- **It fails on a missing call**: add just enough for the call to run, without the behavior, and run again. Until the `Then` runs, nothing shows that it checks anything.
+- **It passes without new code**: earlier code may already cover it, or "nothing happens" may be the right answer. Break that behavior briefly to see the `Then` fail, then undo the break. If it still passes, find out whether the steps check nothing or the break never ran.
 
 Step definitions are thin translations:
 
@@ -44,13 +54,15 @@ Step definitions are thin translations:
 - Business rules and calculations live in production code only.
 - Control time, randomness, and external services at the system's edge.
 
-Done when every scenario in the task has failed for the expected reason.
+Done when you have seen this scenario's `Then` fail on an assertion.
 
 ## 4. Green
 
-Write the least production code that makes the scenarios pass, following the project's conventions. Add unit tests for detailed logic the key examples leave out.
+Write the least production code that makes the scenario pass, following the project's conventions. Add unit tests for detailed logic the key examples leave out.
 
-Then refactor with the scenarios green.
+Then refactor with the scenarios green, and return to step 3 for the task's next scenario.
+
+Done when every scenario in the task has gone from red to green.
 
 ## 5. Check and commit
 
@@ -58,7 +70,11 @@ Then refactor with the scenarios green.
 - All other tests, linters, and type checks pass. Scenarios of tasks not built yet are the only failures allowed.
 - The diff from step 1 is still empty for this feature.
 
-Commit the task on its own, with its issue number when it has one. Using the commands in `docs/specbyex.md`, push when there is a change request, then close the task's issue. Return to step 2 for the next task the user asked for.
+Commit the task on its own, with its issue number when it has one. Afterwards, `git status --porcelain` shows nothing that belongs to the task.
+
+Add new commits only. Never amend, rebase, or force push this branch: that can remove the approved commit, and the approval check then fails in other clones.
+
+Using the commands in `docs/specbyex.md`, push when there is a change request, then close the task's issue. Return to step 2 for the next task the user asked for.
 
 ## 6. Bring in the main branch
 
@@ -81,3 +97,5 @@ Wait for their decision. After an approved change, commit the `.feature` file al
 ## Report
 
 List the scenarios that went from red to green with the command output that shows it, the scenarios still to build, and any decision you made that the spec does not cover. When none are left, suggest `spec-verify`.
+
+When you stop in the middle of a task, also name the task, the uncommitted files, what still fails, and the next step.

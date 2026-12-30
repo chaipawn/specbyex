@@ -11,7 +11,7 @@ Record this project's choices in `docs/specbyex.md`. The other spec skills read 
 
 Find out, without asking the user:
 
-- Languages, package manager, test runner, and the existing test command
+- Languages, package manager, test runner, and the existing commands for tests, linters, and type checks
 - Any Gherkin runner or `.feature` files already in use
 - `git remote -v`, and whether that provider's CLI is installed and can read this repository
 - Whether `docs/specbyex.md`, `AGENTS.md`, or `CLAUDE.md` exists
@@ -47,7 +47,7 @@ Try the commands on temporary files and delete them afterwards:
 
 - [ ] A valid file with 2 scenarios and no step definitions: the spec check reports 2 scenarios
 - [ ] The same file with one `Scenario:` misspelled: the spec check reports a different count, or fails
-- [ ] The valid file again, still with no step definitions: **Run scenarios** and **Verify everything** both fail
+- [ ] The valid file again, still with no step definitions: **Run scenarios** and **Verify everything** both fail because of the missing steps
 
 Write a small script only when the runner has no command that does this.
 
@@ -62,7 +62,7 @@ Settings for the specbyex skills.
 
 - **Check specs**: `<command>`: <how to read its result>
 - **Run scenarios**: `<command for all>`, `<command for one file or scenario>`
-- **Verify everything**: `<command that runs scenarios and all other tests>`
+- **Verify everything**: `<command that runs scenarios, all other tests, linters, and type checks, and fails when any of them fails>`
 
 ## Layout
 
@@ -80,6 +80,8 @@ Settings for the specbyex skills.
 
 <provider operations>
 ```
+
+In **Verify everything**, include only the linters and type checks the project already has.
 
 Suggest the **Workflow** defaults and adjust them to the project's conventions, except where a convention needs something that does not exist yet: the branch is created before any issue. With no git provider, say that the spec is reviewed on the branch and the plan goes in `specs/<feature>/PLAN.md`.
 

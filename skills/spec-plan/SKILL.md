@@ -13,7 +13,7 @@ This skill ends when the approved plan is recorded. Building belongs to `spec-bu
 
 Read `docs/specbyex.md` for this project's commands. Run git commands from the repository root (`git rev-parse --show-toplevel`): in a subfolder, a path can match nothing and make a changed spec look unchanged.
 
-Find `Approved spec: <sha>` in the change request description, or in what the user told you, and check that `git diff <sha> -- ':/specs/**/*.feature'` is empty for this feature.
+Find `Approved spec: <sha>` in the change request description, or in what the user told you, and check that `git diff <sha> -- ':/specs/**/*.feature'` is empty for this feature. When git cannot find `<sha>`, run `git fetch origin <sha>`: a plain fetch skips a commit that is on no branch. If it is still missing, treat it as no approval. Never record another commit in its place unless the user approves the spec again.
 
 With no approval, or a changed spec, tell the user and stop.
 
