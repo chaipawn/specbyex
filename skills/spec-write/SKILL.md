@@ -27,10 +27,10 @@ Done when the user has confirmed a one- or two-sentence goal.
 
 ## 3. Discover rules through examples
 
-Interview the user **one question at a time**. Put a concrete example in each question, say which answer you recommend, and give the reason:
+Interview the user **one question at a time**. Put a concrete example in each question, and word it so that "yes" accepts your recommendation. Give the reason, say what each answer changes for the user, and explain a technical term the first time you use it:
 
-> The clinic reschedules an appointment, and the patient cancels it 2 hours before it starts. Do they pay the $20 late fee?
-> I recommend no: the clinic caused the change, and charging for it would cost trust.
+> The clinic reschedules an appointment, and the patient cancels it 2 hours before it starts. Should the cancellation be free?
+> I recommend yes: the clinic caused the change, and charging for it would cost trust. If not, the patient pays the $20 late fee.
 
 Look up facts in the code or docs yourself. Bring the user decisions only.
 
@@ -78,10 +78,16 @@ Give the user:
 
 Ask for approval and end your turn. Revise, commit, push when there is a change request, and ask again until the user approves in their own message.
 
-After approval, record the approved commit in the change request description, or report it when there is none:
+After approval, record the approved commit in the change request description:
 
 ```
 Approved spec: <full commit sha>
+```
+
+With no change request, record that line in an empty commit on the spec branch, so a later session can find it:
+
+```
+git commit --allow-empty --only -m "Approved spec: <full commit sha>"
 ```
 
 From here the `.feature` files are locked: changing one needs a new approval.

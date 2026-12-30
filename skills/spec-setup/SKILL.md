@@ -18,7 +18,7 @@ Find out, without asking the user:
 
 ## 2. Agree on the choices
 
-Present what you found. Ask about one undecided choice at a time, with a recommendation. A choice the repository already settles needs no question.
+Present what you found. Ask about one undecided choice at a time. Name the option you recommend in the question, so that "yes" accepts it: "Should we use A, rather than B or C?" Say what each option changes for the user, and explain a technical term the first time you use it. A choice the repository already settles needs no question.
 
 **Gherkin runner.** Keep the one in use. Otherwise recommend one that fits the existing tests and supports the `Rule` keyword:
 
@@ -83,7 +83,7 @@ Settings for the specbyex skills.
 
 In **Verify everything**, include only the linters and type checks the project already has.
 
-Suggest the **Workflow** defaults and adjust them to the project's conventions, except where a convention needs something that does not exist yet: the branch is created before any issue. With no git provider, say that the spec is reviewed on the branch and the plan goes in `specs/<feature>/PLAN.md`.
+Suggest the **Workflow** defaults and adjust them to the project's conventions, except where a convention needs something that does not exist yet: the branch is created before any issue. With no git provider, say that the spec is reviewed on the branch, an empty commit records `Approved spec: <sha>`, and the plan goes in `specs/<feature>/PLAN.md`.
 
 For **Git provider**:
 

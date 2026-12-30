@@ -1,0 +1,29 @@
+# Fix what `spec-verify` found
+
+Follow this after step 1 of [SKILL.md](SKILL.md), in place of steps 2 to 4.
+
+## 1. Confirm each problem
+
+Read the latest `spec-verify` report in the change request's comments, or ask the user for it. If it was made at an older commit than the current one, some problems may already be fixed.
+
+Account for uncommitted files as step 2 of `SKILL.md` says. Then reproduce each problem before changing anything. Leave the code alone for one you cannot reproduce, and tell the user.
+
+Done when every problem in the report is reproduced, or listed as not reproduced.
+
+## 2. Fix them one at a time
+
+- **Missed rule, and a step checks nothing**: fix the step.
+- **Missed rule, and no example covers it**: propose one through **When the spec looks wrong**, because the `.feature` file is locked.
+- **Wrong behavior that no scenario caught**: first add a check that fails, as a unit test or a proposed example. Then fix the code.
+- **Dishonest step or hard-coded answer**: make the step or the code honest.
+- **Rule not built**: build it through steps 2 to 4 of `SKILL.md`.
+- **Branch behind the main branch**: step 6 of `SKILL.md` covers it.
+- **Anything else**: fix the cause, then run the check that showed it.
+
+After fixing a step or adding an example, break its rule, see a scenario fail on an assertion, and undo the break.
+
+Done when no reproduced problem can be reproduced any more.
+
+## 3. Finish
+
+Follow steps 5 and 6 of `SKILL.md`. Report each problem with its fix and the output that shows it. Then suggest `spec-verify` in a new session, because the old report is about an older commit.

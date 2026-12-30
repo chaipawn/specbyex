@@ -1,6 +1,6 @@
 ---
 name: spec-build
-description: Implement an approved executable spec, one task at a time, taking its Gherkin scenarios from red to green. Use when the user asks to build, implement, or continue work on an approved spec or one of its tasks.
+description: Implement an approved executable spec, one task at a time, taking its Gherkin scenarios from red to green. Use when the user asks to build, implement, or continue work on an approved spec or one of its tasks, or to fix what `spec-verify` found.
 ---
 
 # Build from an approved spec
@@ -11,7 +11,13 @@ The approved `.feature` files define what to build and prove when it is done. Th
 
 Read `docs/specbyex.md` for this project's commands. If it is missing, ask the user to run `spec-setup` and stop.
 
-Find the `Approved spec: <sha>` line in the change request description, or in what the user told you. Run git commands from the repository root (`git rev-parse --show-toplevel`): in a subfolder, a path can match nothing and make a changed spec look unchanged. Then compare:
+Find the `Approved spec: <sha>` line in the change request description, or in what the user told you. With no change request, look for the latest one in the branch's commits, where `<main>` is the up-to-date main branch, such as `origin/main`:
+
+```
+git log -1 --grep='^Approved spec: ' --format=%B <main>..HEAD
+```
+
+Run git commands from the repository root (`git rev-parse --show-toplevel`): in a subfolder, a path can match nothing and make a changed spec look unchanged. Then compare:
 
 ```
 git diff <sha> -- ':/specs/**/*.feature'
@@ -23,11 +29,21 @@ Stop and tell the user when there is no recorded approval, or when the diff show
 
 Done when you hold an approved commit and the diff for this feature is empty.
 
+When the user wants to fix what `spec-verify` found, read [FIX.md](FIX.md) now and follow it in place of steps 2 to 4.
+
 ## 2. Take one task
 
-A task names the scenarios it delivers. Without a plan, treat each `Rule` as a task, in file order.
+Read the feature's `.feature` files and its `SPEC.md`. Then look for a plan: the issue that the change request closes, or `specs/<feature>/PLAN.md`.
 
-With a plan, read the task and what it depends on. Take it only when every task it depends on is done. Otherwise tell the user which one comes first, and stop.
+**Without a plan**, treat each `Rule` as a task, in file order.
+
+**With a plan**, read it and follow its approach. If the approach does not work, stop and tell the user what failed and what you propose instead. Each task names the scenarios it delivers:
+
+- Match what the user typed against this plan's tasks. Read them from their source, never from memory or from another numbered list. If it fits several or none, ask: "task 2" can be the second task or issue #2.
+- If the user named no task, take the first open one that is not blocked.
+- Take a task only when it is open, its scenarios are in this feature, and every task it depends on is done. Otherwise tell the user why, or which one comes first, and stop.
+
+Say the task's title and its feature before you start.
 
 `git status --porcelain` must be empty, because half-built work would count as already working. Otherwise list the files, ask the user whether they are unfinished work on this spec, and wait. Delete them only if the user says so.
 
@@ -74,7 +90,7 @@ Commit the task on its own, with its issue number when it has one. Afterwards, `
 
 Add new commits only. Never amend, rebase, or force push this branch: that can remove the approved commit, and the approval check then fails in other clones.
 
-Using the commands in `docs/specbyex.md`, push when there is a change request, then close the task's issue. Return to step 2 for the next task the user asked for.
+Using the commands in `docs/specbyex.md`, push when there is a change request, then close the task's issue, or tick the task when the plan is a checklist in an issue. In `PLAN.md`, tick it in the task's own commit. Return to step 2 for the next task the user asked for.
 
 ## 6. Bring in the main branch
 
@@ -92,7 +108,7 @@ Building often exposes a missing rule, a contradiction, or an example that canno
 - The change you propose, as Gherkin
 - What happens if the spec stays as it is
 
-Wait for their decision. After an approved change, commit the `.feature` file alone, push when there is a change request, record its commit as the new `Approved spec`, and update the spec link in the parent issue when there is one.
+Wait for their decision. After an approved change, commit the `.feature` file alone, push when there is a change request, record its commit as the new `Approved spec` (in the change request description, or with none, `git commit --allow-empty --only -m "Approved spec: <full commit sha>"`), and update the spec link in the parent issue when there is one.
 
 ## Report
 

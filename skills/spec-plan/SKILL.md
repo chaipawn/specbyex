@@ -13,7 +13,13 @@ This skill ends when the approved plan is recorded. Building belongs to `spec-bu
 
 Read `docs/specbyex.md` for this project's commands. Run git commands from the repository root (`git rev-parse --show-toplevel`): in a subfolder, a path can match nothing and make a changed spec look unchanged.
 
-Find `Approved spec: <sha>` in the change request description, or in what the user told you, and check that `git diff <sha> -- ':/specs/**/*.feature'` is empty for this feature. When git cannot find `<sha>`, run `git fetch origin <sha>`: a plain fetch skips a commit that is on no branch. If it is still missing, treat it as no approval. Never record another commit in its place unless the user approves the spec again.
+Find `Approved spec: <sha>` in the change request description, or in what the user told you. With no change request, look for the latest one in the branch's commits, where `<main>` is the up-to-date main branch, such as `origin/main`:
+
+```
+git log -1 --grep='^Approved spec: ' --format=%B <main>..HEAD
+```
+
+Check that `git diff <sha> -- ':/specs/**/*.feature'` is empty for this feature. When git cannot find `<sha>`, run `git fetch origin <sha>`: a plain fetch skips a commit that is on no branch. If it is still missing, treat it as no approval. Never record another commit in its place unless the user approves the spec again.
 
 With no approval, or a changed spec, tell the user and stop.
 
@@ -26,7 +32,7 @@ Read the spec, its `SPEC.md`, and the code it touches. Settle:
 - Data that must be stored or migrated
 - How `SPEC.md` targets will be met and checked
 
-Prefer the simplest approach that fits the existing code. When a choice is costly to reverse and the code does not settle it, ask the user, one question at a time, with options and a recommendation.
+Prefer the simplest approach that fits the existing code. When a choice is costly to reverse and the code does not settle it, ask the user, one question at a time. Name the option you recommend in the question, so that "yes" accepts it: "Should we use A, rather than B or C?" Say what each option changes for the user, and explain a technical term the first time you use it.
 
 Done when every scenario could be built without another design decision from the user.
 
@@ -61,7 +67,7 @@ Use the commands in `docs/specbyex.md`:
 
 - **Three or more tasks**: a parent issue holding the plan, and one task issue under it per task, created in dependency order so each can link to the tasks it depends on.
 - **One or two tasks**: a single issue with a checklist.
-- **No git provider**: `specs/<feature>/PLAN.md`, with the approved commit and the tasks as a checklist, committed on the spec branch. The last task deletes it.
+- **No git provider**: `specs/<feature>/PLAN.md`, with the approach and the tasks as a checklist, committed on the spec branch. Leave out the approved commit: the branch already records it, and a copy would go out of date. The last task deletes the file.
 
 Parent issue:
 
@@ -95,4 +101,4 @@ Task:
 
 Then add the line that closes the parent issue on merge to the change request description, keeping its `Approved spec` line.
 
-Report the links in build order.
+Report the tasks in build order, each with its number from step 4 next to its issue link.

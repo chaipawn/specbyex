@@ -15,9 +15,15 @@ Report problems and leave the branch as you found it: fixing belongs to `spec-bu
 
 Read `docs/specbyex.md` for commands. Run git commands from the repository root (`git rev-parse --show-toplevel`): in a subfolder, a path can match nothing and make a changed spec look unchanged.
 
-Find `Approved spec: <sha>` in the change request description, or in what the user told you. When there is a change request, its latest commit must be the one you are verifying. When git cannot find `<sha>`, run `git fetch origin <sha>`: a plain fetch skips a commit that is on no branch. If it is still missing, treat it as no approval. Never record another commit in its place unless the user approves the spec again.
+Find `Approved spec: <sha>` in the change request description, or in what the user told you. With no change request, look for the latest one in the branch's commits, where `<main>` is the up-to-date main branch, such as `origin/main`:
 
-Fetch, then list the spec files this branch is responsible for. `<main>` is the up-to-date main branch, such as `origin/main`:
+```
+git log -1 --grep='^Approved spec: ' --format=%B <main>..HEAD
+```
+
+When there is a change request, its latest commit must be the one you are verifying. When git cannot find `<sha>`, run `git fetch origin <sha>`: a plain fetch skips a commit that is on no branch. If it is still missing, treat it as no approval. Never record another commit in its place unless the user approves the spec again.
+
+Fetch, then list the spec files this branch is responsible for:
 
 ```
 git diff --name-only <main>...<sha> -- ':/specs/'
