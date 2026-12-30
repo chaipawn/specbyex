@@ -32,7 +32,7 @@ The first lists what was approved, the second what the branch changes now. Using
 
 Also check that the branch contains the latest main branch: `git merge-base --is-ancestor <main> HEAD` succeeds.
 
-A missing approval, a changed `.feature` file, unpushed commits, or a branch behind the main branch makes the verdict **Not ready**. Continue with the other checks so the user gets the full picture.
+Record each problem and continue with the other checks, so the user gets the full picture.
 
 ## 2. Everything runs
 
@@ -82,7 +82,16 @@ Approved spec `<sha>`, verified at `<head sha>`
 **Not checked**: <what, and why>
 ```
 
-**Ready for review** needs all of these: the spec unchanged since approval, the change request and branch up to date, every scenario passing, every rule caught, no dishonest step or hard-coded answer, and no `SPEC.md` target known to be unmet. Anything else is **Not ready**.
+**Ready for review** needs all of these. Anything else is **Not ready**:
+
+- An approval is recorded.
+- The `.feature` files are unchanged since approval, and no goal, scope, or target in `SPEC.md` is weakened.
+- Every commit is pushed, when there is a change request.
+- The branch contains the latest main branch.
+- Every scenario passes.
+- Every rule is caught.
+- No step is dishonest, and no answer is hard-coded.
+- No `SPEC.md` target is known to be unmet.
 
 Check the targets in `SPEC.md` where you can, and list those you could not test under **Not checked**. Behavior outside the spec is for the user to judge and does not change the verdict.
 
