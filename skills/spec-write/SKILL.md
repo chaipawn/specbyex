@@ -76,7 +76,7 @@ Give the user:
 - **Assumptions**: every other choice you made for the user, such as values, wording, and scope
 - Existing scenarios changed or removed
 
-Ask for approval and end your turn. Revise and ask again until the user approves in their own message.
+Ask for approval and end your turn. Revise, commit, push when there is a change request, and ask again until the user approves in their own message.
 
 After approval, record the approved commit in the change request description, or report it when there is none:
 

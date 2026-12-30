@@ -25,9 +25,11 @@ Done when you hold an approved commit and the diff for this feature is empty.
 
 A task names the scenarios it delivers. Without a plan, treat each `Rule` as a task, in file order.
 
+With a plan, read the task and what it depends on. Take it only when every task it depends on is done. Otherwise tell the user which one comes first, and stop.
+
 Run the scenarios once and note which pass now. That is your baseline.
 
-Done when you can list this task's scenarios.
+Done when you can list this task's scenarios and nothing it depends on is still open.
 
 ## 3. Red
 
@@ -54,9 +56,17 @@ Then refactor with the scenarios green.
 
 - This task's scenarios pass, and so does everything in the baseline.
 - All other tests, linters, and type checks pass. Scenarios of tasks not built yet are the only failures allowed.
-- The diff from step 1 is still empty.
+- The diff from step 1 is still empty for this feature.
 
-Commit the task on its own, with its issue number when it has one, and close its issue using the commands in `docs/specbyex.md`. Then return to step 2 for the next task the user asked for.
+Commit the task on its own, with its issue number when it has one. Using the commands in `docs/specbyex.md`, push when there is a change request, then close the task's issue. Return to step 2 for the next task the user asked for.
+
+## 6. Bring in the main branch
+
+When no scenarios are left to build, fetch and merge the latest main branch, the one the change request targets. Run **Verify everything** again, fix what the merge broke, commit, and push when there is a change request.
+
+If the merge changes or conflicts with this feature's `.feature` files, follow **When the spec looks wrong**.
+
+Done when the branch contains the latest main branch, everything passes, and the diff from step 1 is still empty for this feature.
 
 ## When the spec looks wrong
 
@@ -66,7 +76,7 @@ Building often exposes a missing rule, a contradiction, or an example that canno
 - The change you propose, as Gherkin
 - What happens if the spec stays as it is
 
-Wait for their decision. After an approved change, commit the `.feature` file alone, record its commit as the new `Approved spec`, and update the spec link in the parent issue when there is one.
+Wait for their decision. After an approved change, commit the `.feature` file alone, push when there is a change request, record its commit as the new `Approved spec`, and update the spec link in the parent issue when there is one.
 
 ## Report
 

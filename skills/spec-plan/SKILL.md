@@ -57,7 +57,7 @@ Ask for approval and end your turn. Create nothing until the user approves in th
 
 Use the commands in `docs/specbyex.md`:
 
-- **Three or more tasks**: a parent issue holding the plan, and one task issue under it per task, created in dependency order so each can name the tasks it depends on.
+- **Three or more tasks**: a parent issue holding the plan, and one task issue under it per task, created in dependency order so each can link to the tasks it depends on.
 - **One or two tasks**: a single issue with a checklist.
 - **No git provider**: `specs/<feature>/PLAN.md`, with the approved commit and the tasks as a checklist, committed on the spec branch. The last task deletes it.
 
@@ -77,6 +77,12 @@ Parent issue:
 Task:
 
 ```markdown
+## Spec
+<path of the feature folder>
+
+## Depends on
+<task issues that must be closed first; omit when there are none or the provider links them>
+
 ## Delivers
 - Rule: <rule title>
   - <scenario title>

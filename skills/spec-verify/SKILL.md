@@ -13,13 +13,24 @@ Report problems and leave the branch as you found it: fixing belongs to `spec-bu
 
 ## 1. The spec is the approved one
 
-Read `docs/specbyex.md` for commands. Find `Approved spec: <sha>` in the change request description, or in what the user told you. Then:
+Read `docs/specbyex.md` for commands. Find `Approved spec: <sha>` in the change request description, or in what the user told you. When there is a change request, its latest commit must be the one you are verifying.
 
-- `git diff <sha> -- 'specs/**/*.feature'` is empty.
-- `git diff <sha> -- 'specs/**/SPEC.md'` shows no goal, scope, or target weakened. List any other change in the report.
+Fetch, then list the spec files this branch is responsible for. `<main>` is the up-to-date main branch, such as `origin/main`:
+
+```
+git diff --name-only <main>...<sha> -- specs/
+git diff --name-only <main>...HEAD -- specs/
+```
+
+The first lists what was approved, the second what the branch changes now. Using the files in either list, so that changes merged from the main branch do not count:
+
+- `git diff <sha> -- <.feature files>` is empty.
+- `git diff <sha> -- <SPEC.md files>` shows no goal, scope, or target weakened. List any other change in the report.
 - **Check specs** reports the scenario count the files contain.
 
-A missing approval or a changed file makes the verdict **Not ready**. Continue with the other checks so the user gets the full picture.
+Also check that the branch contains the latest main branch: `git merge-base --is-ancestor <main> HEAD` succeeds.
+
+A missing approval, a changed `.feature` file, unpushed commits, or a branch behind the main branch makes the verdict **Not ready**. Continue with the other checks so the user gets the full picture.
 
 ## 2. Everything runs
 
@@ -67,7 +78,7 @@ Approved spec `<sha>`, verified at `<head sha>`
 **Not checked**: <what, and why>
 ```
 
-**Ready for review** needs all of these: the spec unchanged since approval, every scenario passing, every rule caught, no dishonest step or hard-coded answer, and no `SPEC.md` target known to be unmet. Anything else is **Not ready**.
+**Ready for review** needs all of these: the spec unchanged since approval, the change request and branch up to date, every scenario passing, every rule caught, no dishonest step or hard-coded answer, and no `SPEC.md` target known to be unmet. Anything else is **Not ready**.
 
 Check the targets in `SPEC.md` where you can, and list those you could not test under **Not checked**. Behavior outside the spec is for the user to judge and does not change the verdict.
 
