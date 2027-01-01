@@ -91,7 +91,7 @@ When every scenario still passes, find out why before marking the part:
 
 After the last break, run the feature's scenarios once more. If one fails, a break was left behind: find it, and repeat the breaks it could have affected.
 
-Then try each rule with at least one value the examples do not use, and compare the result with what the rule says. Report a value that breaks the rule under **Problems**.
+Then try each rule with at least one value the examples do not use, and compare the result with what the rule says. Report a value that breaks the rule under **Problems**. Only when the rule can fairly be read in two ways, and the value breaks just one of them, give both readings as a question under **Decisions outside the spec** instead: it does not change the verdict. A rule that covers every other case, such as "anything else is refused", leaves no second reading.
 
 Done when every part has a result, and every rule has a new value tried or a reason why none applies.
 
