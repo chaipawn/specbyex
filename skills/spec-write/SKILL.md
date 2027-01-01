@@ -91,3 +91,5 @@ git commit --allow-empty --only -m "Approved spec: <full commit sha>"
 ```
 
 From here the `.feature` files are locked: changing one needs a new approval.
+
+Once the approval is recorded, suggest `spec-retro` in one line, for what this session taught.

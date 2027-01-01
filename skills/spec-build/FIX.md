@@ -27,4 +27,4 @@ Done when no reproduced problem can be reproduced any more.
 
 ## 3. Finish
 
-Follow steps 5 and 6 of `SKILL.md`. Report each problem with its fix and the output that shows it. Then suggest `spec-verify` in a new session, because the old report is about an older commit.
+Follow steps 5 and 6 of `SKILL.md`. Report each problem with its fix and the output that shows it. Then suggest `spec-verify` in a new session, because the old report is about an older commit. Also suggest `spec-retro` in one line, for what this session taught.

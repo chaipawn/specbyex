@@ -102,3 +102,5 @@ Task:
 Then add the line that closes the parent issue on merge to the change request description, keeping its `Approved spec` line.
 
 Report the tasks in build order, each with its number from step 4 next to its issue link.
+
+Suggest `spec-retro` in one line, for what this session taught.

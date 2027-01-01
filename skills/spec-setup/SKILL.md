@@ -102,3 +102,5 @@ Behavior is specified in `specs/**/*.feature`. Approved `.feature` files are loc
 ## 6. Report
 
 Run every command under **Commands** once. Tell the user the result of each, the files you added or changed, and anything you could not check. Leave the changes uncommitted for the user to review.
+
+Suggest `spec-retro` in one line, for what this session taught.

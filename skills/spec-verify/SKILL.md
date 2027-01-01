@@ -142,4 +142,4 @@ Approved spec `<sha>`, verified at `<head sha>`
 
 Check the targets in `SPEC.md` where you can, and list those you could not test under **Not checked**. Behavior outside the spec, code quality, and parts marked **Tests only** are for the user to judge and do not change the verdict.
 
-Post the report as a comment on the change request using the commands in `docs/specbyex.md`, or show it to the user when there is none.
+Post the report as a comment on the change request using the commands in `docs/specbyex.md`, or show it to the user when there is none. Then suggest `spec-retro` to the user in one line, outside the report, for what this session taught.

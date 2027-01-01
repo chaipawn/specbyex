@@ -13,6 +13,7 @@ You approve the behavior once, as concrete examples. Your AI agent builds from t
 | `spec-plan` | Splits the approved spec into tasks and creates the issues | **Approve the plan** |
 | `spec-build` | Takes each task's scenarios from red to green | Decide when the spec looks wrong |
 | `spec-verify` | Checks independently that the branch delivers the spec | **Review and merge** |
+| `spec-retro` | Looks back at a session and saves improvements in one issue, when you ask | **Choose what to save** |
 
 For a small change, skip `spec-plan`: `spec-build` then works through the spec one rule at a time.
 

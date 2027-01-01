@@ -119,6 +119,6 @@ Wait for their decision. After an approved change, commit the `.feature` file al
 
 ## Report
 
-List the scenarios that went from red to green with the command output that shows it, the scenarios still to build, each existing test you changed, skipped, or deleted with the rule or new test that justifies it, and any decision you made that the spec does not cover. When none are left, suggest `spec-verify`.
+List the scenarios that went from red to green with the command output that shows it, the scenarios still to build, each existing test you changed, skipped, or deleted with the rule or new test that justifies it, and any decision you made that the spec does not cover. When none are left, suggest `spec-verify`. When the tasks the user asked for are done, also suggest `spec-retro` in one line, for what this session taught.
 
 When you stop in the middle of a task, also name the task, the uncommitted files, what still fails, and the next step.
