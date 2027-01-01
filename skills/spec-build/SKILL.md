@@ -74,16 +74,23 @@ Done when you have seen this scenario's `Then` fail on an assertion.
 
 ## 4. Green
 
-Write the least production code that makes the scenario pass, following the project's conventions. Add unit tests for detailed logic the key examples leave out.
+Write the least production code that makes the scenario pass, following the project's conventions.
+
+Detailed logic that the key examples leave out gets unit tests:
+
+- Write each one before the logic it covers, and see it fail on an assertion. If it passes at once, break that logic briefly to see it fail, then undo the break.
+- Take the expected value from the spec, or work it out by hand from the rule, never from the code or the same formula.
+- Test through the module's public interface, and replace only what is outside the system.
 
 Then refactor with the scenarios green, and return to step 3 for the task's next scenario.
 
-Done when every scenario in the task has gone from red to green.
+Done when every scenario in the task has gone from red to green, and you have seen every new unit test fail.
 
 ## 5. Check and commit
 
 - This task's scenarios pass, and so does everything in the baseline.
 - All other tests, linters, and type checks pass. Scenarios of tasks not built yet are the only failures allowed.
+- Change what an existing test expects only when the approved spec changes it. Delete or skip one only when its behavior is gone, or when a scenario or a new test at the public interface checks the same thing. When one fails for any other reason, fix the code.
 - The diff from step 1 is still empty for this feature.
 
 Commit the task on its own, with its issue number when it has one. Afterwards, `git status --porcelain` shows nothing that belongs to the task.
@@ -112,6 +119,6 @@ Wait for their decision. After an approved change, commit the `.feature` file al
 
 ## Report
 
-List the scenarios that went from red to green with the command output that shows it, the scenarios still to build, and any decision you made that the spec does not cover. When none are left, suggest `spec-verify`.
+List the scenarios that went from red to green with the command output that shows it, the scenarios still to build, each existing test you changed, skipped, or deleted with the rule or new test that justifies it, and any decision you made that the spec does not cover. When none are left, suggest `spec-verify`.
 
 When you stop in the middle of a task, also name the task, the uncommitted files, what still fails, and the next step.

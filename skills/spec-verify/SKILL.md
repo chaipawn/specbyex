@@ -49,18 +49,24 @@ Record each problem and continue with the other checks, so the user gets the ful
 
 Run **Verify everything**. It must pass, and every scenario in the approved spec must run and pass. Count undefined, pending, skipped, and filtered-out scenarios as missing.
 
-Look for ways to be green without running: tags or filters in the runner's configuration, and changes to existing tests, configuration, or CI on this branch.
+Look for ways to be green without running: tags or filters in the runner's configuration, and changes to configuration or CI on this branch.
+
+List the existing tests this branch changes, skips, or deletes, from `git diff <main>...HEAD`. Each one needs a reason: the approved spec changes what it expects, its behavior is gone, or a scenario or a new test at the public interface checks the same thing. Report one without a reason under **Problems**.
 
 ## 3. The steps are honest
 
-Read every step definition the feature uses, down to the production code it calls. Report a step that:
+Read every step definition the feature uses, down to the production code it calls, and every unit test this branch adds or changes. Report a step or test that:
 
-- Asserts nothing, or compares the scenario's value with itself
+- Asserts nothing, or compares a value with itself
 - Calculates the expected result, or holds a business rule
 - Replaces the code under test with a fake, or bypasses the public interface when one exists
 - Swallows an error
 
+For a unit test, the public interface is that of the module it tests.
+
 Read the production code for answers written only to satisfy the examples, such as a branch on an example's exact value.
+
+Done when every step in the feature's `.feature` files is matched to its definition, and each definition and unit test is judged against this list.
 
 ## 4. The scenarios can fail
 
@@ -68,30 +74,56 @@ Work in a temporary `git worktree` outside the repository, and remove it at the 
 
 Before breaking anything, run the feature's scenarios there. A scenario that already fails cannot show that a break was caught. When one that passed in step 2 fails here, find what the worktree lacks, often a git-ignored file such as `.env`. Supply test values, never production ones, and list them under **Not checked**. If it still fails, report it under **Problems**, and do not count it as catching a break.
 
-For each `Rule`, make one small change to production code that breaks that rule, such as moving a boundary or skipping a check. Check that `git diff` shows it. Run the rule's scenarios, then undo the change and check that they pass again.
+List the parts of each `Rule`: every condition, limit, and field it names. For each part, make one small change to production code that breaks it, such as moving a boundary or skipping a check. Check that `git diff` shows it, run the rule's scenarios, then undo it and check that `git diff` is empty.
 
-- **Caught**: at least one of its scenarios passed before the break and fails on an assertion because of it.
-- **Missed**: none of them does, although the break ran or no scenario reaches the rule's code. The rule is unproven.
-- **Not built**: the code for this rule does not exist yet, so there is nothing to break.
+- **Caught**: at least one of the rule's scenarios passed before the break and fails because of it, on an assertion or with the error the rule is about. Quote such an error in the report.
+- **Tests only**: every scenario passes, but another test fails because of the break.
+- **Missed**: no scenario or test fails because of it. This part is unproven.
+- **Not built**: the code for this part does not exist yet, so there is nothing to break.
 
-Before marking a rule missed, make the changed line raise an error and run its scenarios again. If they still pass, the break never ran. Find out whether they run old code, such as a cached build, run different code, or never reach that line. Fix the cause or move the break, then try again.
+Read each failure: it must fit this break, not one left over from an earlier break in a cached build.
 
-Then try each rule with values the examples do not use, and compare the result with what the rule says.
+When every scenario still passes, find out why before marking the part:
 
-Done when every rule is marked caught, missed, or not built.
+1. **Did the break run?** Make the changed line raise an error and run the scenarios again. If they still pass, find out whether they run old code, such as a cached build, run different code, or never reach that line. Fix the cause or move the break, then try again. When no scenario can reach the code, go to 3.
+2. **Does another check still protect the rule?** If the system still does what the rule says, break that check too, run the scenarios again, and name both in the report.
+3. **Does another test check it?** With the break in place, run the project's other tests.
 
-## 5. Report
+After the last break, run the feature's scenarios once more. If one fails, a break was left behind: find it, and repeat the breaks it could have affected.
+
+Then try each rule with at least one value the examples do not use, and compare the result with what the rule says. Report a value that breaks the rule under **Problems**.
+
+Done when every part has a result, and every rule has a new value tried or a reason why none applies.
+
+## 5. Read the whole change
+
+Read all of `git diff <main>...HEAD`, including code that no step calls. List:
+
+- **Decisions outside the spec**: behavior that no rule or scenario describes.
+- **Code quality**, in two parts:
+  - Breaches of the project's written standards, such as `AGENTS.md` or `CONTRIBUTING.md`, each with its file and line and the rule it breaks. Skip what a linter or type check enforces.
+  - Design suggestions: duplicated logic, an abstraction whose removal would leave its callers no more complex, or anything public that only tests use.
+
+"None found" is a valid result: leave out weak suggestions.
+
+When there is a change request, read its comments first. List a suggestion the user has turned down in one line, as turned down, without arguing for it again. If their reason is lasting, offer to add it to the written standards.
+
+Done when you have read every file that `git diff --stat <main>...HEAD` lists.
+
+## 6. Report
 
 ```markdown
 ## Spec verification: <Ready for review | Not ready>
 
 Approved spec `<sha>`, verified at `<head sha>`
 
-| Rule | Scenarios passing | Break tried | Result |
-|---|---|---|---|
+| Rule, and its part | Scenarios passing | Break tried | Result | New values tried |
+|---|---|---|---|---|
 
+**Step definitions read**: <number>
 **Problems**: <what, where as file:line, and why it matters, most serious first>
-**Decisions outside the spec**: <behavior in the code that no scenario describes>
+**Decisions outside the spec**: <behavior in the code that no rule or scenario describes>
+**Code quality**: <breaches of written standards, then design suggestions>
 **Not checked**: <what, and why>
 ```
 
@@ -102,10 +134,12 @@ Approved spec `<sha>`, verified at `<head sha>`
 - Everything is committed, and pushed when there is a change request.
 - The branch contains the latest main branch.
 - **Verify everything** passes, and every scenario ran and passed.
-- Every rule is caught.
-- No step is dishonest, and no answer is hard-coded.
+- Every existing test that was changed, skipped, or deleted has a reason.
+- Every rule has a part that is caught, and no part is missed or not built.
+- No value tried breaks a rule.
+- No step or unit test has a fault from step 3, and no answer is hard-coded.
 - No `SPEC.md` target is known to be unmet.
 
-Check the targets in `SPEC.md` where you can, and list those you could not test under **Not checked**. Behavior outside the spec is for the user to judge and does not change the verdict.
+Check the targets in `SPEC.md` where you can, and list those you could not test under **Not checked**. Behavior outside the spec, code quality, and parts marked **Tests only** are for the user to judge and do not change the verdict.
 
 Post the report as a comment on the change request using the commands in `docs/specbyex.md`, or show it to the user when there is none.

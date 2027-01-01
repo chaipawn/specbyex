@@ -14,13 +14,14 @@ Done when every problem in the report is reproduced, or listed as not reproduced
 
 - **Missed rule, and a step checks nothing**: fix the step.
 - **Missed rule, and no example covers it**: propose one through **When the spec looks wrong**, because the `.feature` file is locked.
+- **Missed part of a rule whose other parts are caught**: add a unit test for it, or propose an example in the same way.
 - **Wrong behavior that no scenario caught**: first add a check that fails, as a unit test or a proposed example. Then fix the code.
-- **Dishonest step or hard-coded answer**: make the step or the code honest.
+- **Dishonest step or unit test, or hard-coded answer**: make the step, the test, or the code honest.
 - **Rule not built**: build it through steps 2 to 4 of `SKILL.md`.
 - **Branch behind the main branch**: step 6 of `SKILL.md` covers it.
 - **Anything else**: fix the cause, then run the check that showed it.
 
-After fixing a step or adding an example, break its rule, see a scenario fail on an assertion, and undo the break.
+After fixing a step or test, or adding one or an example, break what it checks, see it fail on an assertion or with the error the rule is about, and undo the break. Step 4 of `SKILL.md` says how to write a unit test.
 
 Done when no reproduced problem can be reproduced any more.
 
