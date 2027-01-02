@@ -31,6 +31,7 @@ Read the spec, its `SPEC.md`, and the code it touches. Settle:
 - Where the behavior lives, and which existing modules change
 - Data that must be stored or migrated
 - How `SPEC.md` targets will be met and checked
+- Whether what `SPEC.md` says under **We will know it worked when** can be observed with what exists. If not, say under **Risks** what is missing. Do not add it to a task: building it needs its own rule in the spec. A spec without this line needs nothing here.
 
 Prefer the simplest approach that fits the existing code. When a choice is costly to reverse and the code does not settle it, ask the user, one question at a time. Name the option you recommend in the question, so that "yes" accepts it: "Should we use A, rather than B or C?" Say what each option changes for the user, and explain a technical term the first time you use it.
 

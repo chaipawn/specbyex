@@ -51,7 +51,7 @@ You approve it, and these scenarios become the acceptance tests.
 ## How it stays trustworthy
 
 - **One source.** Rules live only in `.feature` files. Issues and `SPEC.md` refer to them.
-- **Approved means locked.** The approved commit is recorded, and any later change to a `.feature` file needs your approval.
+- **Approved means locked.** The approved commit is recorded, and any later change to a `.feature` file, or to the goal, scope, or targets, needs your approval.
 - **Red first.** A scenario must fail because the behavior is missing before code is written.
 - **Scenarios must be able to fail.** `spec-verify` breaks each rule in a temporary copy and checks that a scenario notices.
 
@@ -60,7 +60,8 @@ You approve it, and these scenarios become the acceptance tests.
 ```
 docs/specbyex.md            commands for this project and its git provider
 specs/<feature>/
-├── SPEC.md                 goal, scope, lasting decisions, measurable targets
+├── SPEC.md                 goal and how you will know it worked, scope,
+│                           lasting decisions, measurable targets
 └── <capability>.feature    rules and examples
 ```
 

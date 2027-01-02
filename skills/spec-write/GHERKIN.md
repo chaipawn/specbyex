@@ -59,6 +59,6 @@ The file:
 
 - [ ] Uses one term per concept, taken from the project's vocabulary
 - [ ] Reuses the same step wording for the same meaning
-- [ ] Holds key examples only: removing any one would lose a rule or a boundary
+- [ ] Holds key examples only: removing any one would lose a rule, a boundary, or an input of a calculation
 
-Combinations that add no new rule belong in unit tests.
+Combinations that add none of these belong in unit tests.

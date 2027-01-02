@@ -5,7 +5,7 @@ description: Implement an approved executable spec, one task at a time, taking i
 
 # Build from an approved spec
 
-The approved `.feature` files define what to build and prove when it is done. They are **locked**: only the user can approve a change to them.
+The approved `.feature` files define what to build and prove when it is done. They are **locked**, and so are the goal, scope, and targets in `SPEC.md`: only the user can approve a change to them.
 
 ## 1. Confirm the approval
 
@@ -124,13 +124,13 @@ Done when the description, read back with the command in `docs/specbyex.md`, has
 
 ## When the spec looks wrong
 
-Building often exposes a missing rule, a contradiction, or an example that cannot work. Stop that task and give the user:
+Building often exposes a missing rule, a contradiction, an example that cannot work, or a target that cannot be met. Stop that task and give the user:
 
-- The scenario, and what you found
-- The change you propose, as Gherkin
+- The scenario or target, and what you found. For a target, include what you tried and the value you measured.
+- The change you propose, as Gherkin, or as the old and new text of the target
 - What happens if the spec stays as it is
 
-Wait for their decision. After an approved change, commit the `.feature` file alone, push when there is a change request, record its commit as the new `Approved spec` (in the change request description, or with none, `git commit --allow-empty --only -m "Approved spec: <full commit sha>"`), and update the spec link in the parent issue when there is one.
+Wait for their decision. After an approved change, commit only the changed `.feature` files and `SPEC.md`, push when there is a change request, record its commit as the new `Approved spec` (in the change request description, or with none, `git commit --allow-empty --only -m "Approved spec: <full commit sha>"`), and update the spec link in the parent issue when there is one. Correct the task's check in the plan if the change affects it.
 
 ## Report
 
