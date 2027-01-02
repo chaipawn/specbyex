@@ -85,6 +85,8 @@ Done when every rule and example agreed in step 3 appears exactly once.
 - For each calculated value, work out its example again without each input in turn. When a result stays the same, change the example or add one.
 - Check that each scenario is under the rule it would fail for, and move it when it is not.
 
+Done when the count matches, every part of every rule has an example, and every scenario is under its own rule.
+
 ## 6. Ask for approval, then stop
 
 Commit the spec files alone. Open a draft change request (pull or merge request) using the commands in `docs/specbyex.md`. When that file names a template for its description, or says nothing about one and the repository has one, keep the template's headings. Fill in what the spec settles, and write "Not built yet" under the rest.
