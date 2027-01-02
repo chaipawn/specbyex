@@ -38,6 +38,8 @@ Then interview the user **one question at a time**. Ask first the question that 
 - **They disagree with the user, or with each other**: show both and ask which is right. Never follow the code silently. A clear request to change what the app does today is not a disagreement.
 - **Not settled**: ask.
 
+A fact about an outside system, such as another service's limit, is settled only by its official docs, its source code, or a real response, in the version the project uses. Memory or a blog post is only a lead. When a rule depends on the fact, give the source in the question or the assumption. If you cannot check it, list it in step 6 as not checked.
+
 Put a concrete example in each question, and word it so that "yes" accepts your recommendation. Give the reason, say what each answer changes for the user, and explain a technical term the first time you use it:
 
 > The clinic reschedules an appointment, and the patient cancels it 2 hours before it starts. Should the cancellation be free?
@@ -71,7 +73,7 @@ Read [GHERKIN.md](GHERKIN.md) first.
 Work on a branch. Write:
 
 - `specs/<feature>/<capability>.feature`: the rules and their examples.
-- `specs/<feature>/SPEC.md`: goal, out of scope, lasting decisions, and measurable non-functional targets. Under the goal, add one line, **We will know it worked when**, with what the user agreed to in step 2. It links to the `.feature` files and leaves the rules to them.
+- `specs/<feature>/SPEC.md`: goal, out of scope, lasting decisions, and measurable non-functional targets. Under the goal, add one line, **We will know it worked when**, with what the user agreed to in step 2. It links to the `.feature` files and leaves the rules to them. A decision is lasting only when it is hard to reverse, because data, other code, or people will depend on it, would surprise someone who does not know its reason, and had a real alternative. How a function works inside is not. Give its reason. Behavior that someone outside the system could observe is a rule, not a decision. Keep decisions already there, unless the user agreed to replace one.
 
 When behavior changes, edit the existing scenarios in place so the diff shows old against new.
 
@@ -91,6 +93,11 @@ Done when the count matches, every part of every rule has an example, and every 
 
 Commit the spec files alone. Open a draft change request (pull or merge request) using the commands in `docs/specbyex.md`. When that file names a template for its description, or says nothing about one and the repository has one, keep the template's headings. Fill in what the spec settles, and write "Not built yet" under the rest.
 
+When the work started from an issue, add one line about it to the description:
+
+- **The spec covers everything the issue asks for, except what the user ruled out**: the line that closes it on merge.
+- **Anything is left for later**, such as a goal you split off in step 2: `Started from <issue>`. Keep words such as "close" and "fix" away from the issue's number, because a provider may act on them even in "does not close".
+
 Give the user:
 
 - The link, or the file paths when there is no change request
@@ -98,7 +105,8 @@ Give the user:
 - **Targets**: each with its number, or "none"
 - **(assumed)** after everything above that the user did not explicitly confirm
 - **Assumptions**: every other choice made without asking, such as values, wording, and scope. Name the source of each one you took from the code or an issue.
-- Existing scenarios changed or removed
+- Existing scenarios changed or removed, and decisions replaced
+- The issue the work started from, whether merging closes it, and why
 
 Ask for approval and end your turn. Revise, commit, push when there is a change request, and ask again until the user approves in their own message.
 

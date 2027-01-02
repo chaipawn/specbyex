@@ -5,7 +5,7 @@ description: Implement an approved executable spec, one task at a time, taking i
 
 # Build from an approved spec
 
-The approved `.feature` files define what to build and prove when it is done. They are **locked**, and so are the goal, scope, and targets in `SPEC.md`: only the user can approve a change to them.
+The approved `.feature` files define what to build and prove when it is done. They are **locked**, and so are the goal, scope, and targets in `SPEC.md`: only the user can approve a change to them. Replacing or dropping a lasting decision recorded there needs their approval too, in the plan or through **When the spec looks wrong**.
 
 ## 1. Confirm the approval
 
@@ -33,7 +33,7 @@ When the user wants to fix what `spec-verify` found, read [FIX.md](FIX.md) now a
 
 ## 2. Take one task
 
-Read the feature's `.feature` files and its `SPEC.md`. Read the messages of this branch's commits too, with `git log <main>..HEAD`: they hold what earlier sessions decided. Then look for a plan: the issue that the change request closes, or `specs/<feature>/PLAN.md`.
+Read the feature's `.feature` files and its `SPEC.md`. Read the messages of this branch's commits too, with `git log <main>..HEAD`: they hold what earlier sessions decided. Then look for a plan: `specs/<feature>/PLAN.md`, or an issue that the change request closes and that has an **Approach** section and a link to this feature's folder. Any other issue it names, such as the one the work started from, is not a plan, even when it lists steps.
 
 **Without a plan**, treat each `Rule` as a task, in file order.
 
@@ -120,14 +120,14 @@ Done when the branch contains the latest main branch, everything passes, and the
 
 Until now, the change request description covers only the spec. Read [CHANGE-REQUEST.md](CHANGE-REQUEST.md) and rewrite it. With no change request, show the user the text instead.
 
-Done when the description, read back with the command in `docs/specbyex.md`, has the same `Approved spec` line as before, its closing line if it had one, and the summary, evidence, and merge danger.
+Done when the description, read back with the command in `docs/specbyex.md`, has the same `Approved spec` line as before, every line about an issue that it had, and the summary, evidence, and merge danger.
 
 ## When the spec looks wrong
 
-Building often exposes a missing rule, a contradiction, an example that cannot work, or a target that cannot be met. Stop that task and give the user:
+Building often exposes a missing rule, a contradiction, an example that cannot work, a target that cannot be met, or a lasting decision that cannot be kept. Stop that task and give the user:
 
 - The scenario or target, and what you found. For a target, include what you tried and the value you measured.
-- The change you propose, as Gherkin, or as the old and new text of the target
+- The change you propose, as Gherkin, or as the old and new text of the target or decision
 - What happens if the spec stays as it is
 
 Wait for their decision. After an approved change, commit only the changed `.feature` files and `SPEC.md`, push when there is a change request, record its commit as the new `Approved spec` (in the change request description, or with none, `git commit --allow-empty --only -m "Approved spec: <full commit sha>"`), and update the spec link in the parent issue when there is one. Correct the task's check in the plan if the change affects it.

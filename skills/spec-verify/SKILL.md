@@ -99,7 +99,7 @@ Done when every part has a result, and every rule has a new value tried or a rea
 
 Read all of `git diff <main>...HEAD`, including code that no step calls. List:
 
-- **Decisions outside the spec**: behavior that no rule or scenario describes.
+- **Decisions outside the spec**: behavior that no rule or scenario describes, and each lasting decision in `SPEC.md` that the code goes against, or that this branch replaced or dropped. Say whether the plan names that change.
 - **One-way changes**: effects where reverting the code would not bring back what was there before: deleted or migrated data, sent messages, a changed public API. Records that the feature saves in normal use, and additions such as an index, do not count.
 - **Code quality**, in two parts:
   - Breaches of the project's written standards, such as `AGENTS.md` or `CONTRIBUTING.md`, each with its file and line and the rule it breaks. Skip what a linter or type check enforces.
@@ -144,7 +144,7 @@ Approved spec `<sha>`, verified at `<head sha>`
 - No step or unit test has a fault from step 3, and no answer is hard-coded.
 - No `SPEC.md` target is known to be unmet.
 
-Check the targets in `SPEC.md` where you can, and list those you could not test under **Not checked**. When `SPEC.md` has the line **We will know it worked when**, list it there too if it can be seen only after release: it does not change the verdict. Behavior outside the spec, code quality, one-way changes, faults in the description, and parts marked **Tests only** are for the user to judge and do not change the verdict.
+Check the targets in `SPEC.md` where you can, and list those you could not test under **Not checked**. Also list there what stands between the caller and the interface the steps drive, such as a page or an HTTP route, when no step or test runs it. When `SPEC.md` has the line **We will know it worked when**, list it there too if it can be seen only after release: it does not change the verdict. Behavior outside the spec, code quality, one-way changes, faults in the description, and parts marked **Tests only** are for the user to judge and do not change the verdict.
 
 Post the report as a comment on the change request using the commands in `docs/specbyex.md`, or show it to the user when there is none. Then suggest `spec-retro` to the user in one line, outside the report, for what this session taught.
 

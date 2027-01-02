@@ -4,10 +4,10 @@ The reader decides whether to merge, and has approved the spec but not seen the 
 
 ## 1. Gather
 
-- **The current description.** The update replaces all of it, so copy its `Approved spec` line and its closing line unchanged. Keep anything else that is still true and that the new text does not cover, such as goals left for later. With no change request, take the `Approved spec` line from the branch's commits.
+- **The current description.** The update replaces all of it, so copy its `Approved spec` line and every line that closes or names an issue unchanged. Keep anything else that is still true and that the new text does not cover, such as goals left for later. With no change request, take the `Approved spec` line from the branch's commits.
 - **The commit messages**, from `git log <main>..HEAD`: what failed before, and the decisions of every session.
 - **The last run of Verify everything**: what passes now.
-- **The whole diff**, from `git diff <main>...HEAD`, and the risks in the plan when there is one.
+- **The whole diff**, from `git diff <main>...HEAD`, and the risks in the plan when there is one. A deleted `PLAN.md` is still in the branch's history.
 - **The repository's own template**, named in `docs/specbyex.md`. When that file says nothing about one, look for it in the repository.
 
 ## 2. Write
@@ -16,7 +16,7 @@ With a repository template, keep its headings and fill them in. Put the sections
 
 ```markdown
 Approved spec: <full commit sha>
-<line that closes the parent issue; omit when there is none>
+<each line that closes an issue or says which one the work started from; omit when there is none>
 
 ## Summary
 
