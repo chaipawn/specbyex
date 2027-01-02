@@ -33,7 +33,7 @@ When the user wants to fix what `spec-verify` found, read [FIX.md](FIX.md) now a
 
 ## 2. Take one task
 
-Read the feature's `.feature` files and its `SPEC.md`. Read the messages of this branch's commits too, with `git log <main>..HEAD`: they hold what earlier sessions decided. Then look for a plan: `specs/<feature>/PLAN.md`, or an issue that the change request closes and that has an **Approach** section and a link to this feature's folder. Any other issue it names, such as the one the work started from, is not a plan, even when it lists steps.
+Read the feature's `.feature` files and its `SPEC.md`. Read the messages of this branch's commits too, with `git log <main>..HEAD`: they hold what earlier sessions decided. Then look for a plan: `specs/<feature>/PLAN.md`, or an issue that the change request closes and that has an **Approach** section and a link to this feature's folder.
 
 **Without a plan**, treat each `Rule` as a task, in file order.
 
