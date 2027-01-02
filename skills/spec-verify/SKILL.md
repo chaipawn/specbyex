@@ -15,10 +15,10 @@ Report problems and leave the branch as you found it: fixing belongs to `spec-bu
 
 Read `docs/specbyex.md` for commands. Run git commands from the repository root (`git rev-parse --show-toplevel`): in a subfolder, a path can match nothing and make a changed spec look unchanged.
 
-Find `Approved spec: <sha>` in the change request description, or in what the user told you. With no change request, look for the latest one in the branch's commits, where `<main>` is the up-to-date main branch, such as `origin/main`:
+Find `Approved spec: <sha>` in the change request description, or in what the user told you. With no change request, look for the latest one among the first lines of the branch's commit messages, where `<main>` is the up-to-date main branch, such as `origin/main`:
 
 ```
-git log -1 --grep='^Approved spec: ' --format=%B <main>..HEAD
+git log --format=%s <main>..HEAD | grep -m 1 '^Approved spec: '
 ```
 
 When there is a change request, its latest commit must be the one you are verifying. When git cannot find `<sha>`, run `git fetch origin <sha>`: a plain fetch skips a commit that is on no branch. If it is still missing, treat it as no approval. Never record another commit in its place unless the user approves the spec again.
@@ -100,6 +100,7 @@ Done when every part has a result, and every rule has a new value tried or a rea
 Read all of `git diff <main>...HEAD`, including code that no step calls. List:
 
 - **Decisions outside the spec**: behavior that no rule or scenario describes.
+- **One-way changes**: effects where reverting the code would not bring back what was there before: deleted or migrated data, sent messages, a changed public API. Records that the feature saves in normal use, and additions such as an index, do not count.
 - **Code quality**, in two parts:
   - Breaches of the project's written standards, such as `AGENTS.md` or `CONTRIBUTING.md`, each with its file and line and the rule it breaks. Skip what a linter or type check enforces.
   - Design suggestions: duplicated logic, an abstraction whose removal would leave its callers no more complex, or anything public that only tests use.
@@ -107,6 +108,8 @@ Read all of `git diff <main>...HEAD`, including code that no step calls. List:
 "None found" is a valid result: leave out weak suggestions.
 
 When there is a change request, read its comments first. List a suggestion the user has turned down in one line, as turned down, without arguing for it again. If their reason is lasting, offer to add it to the written standards.
+
+Also compare its description with the code. Report under **Problems** a wrong or missing claim about undoing the change, and a rule with no evidence. Say that these do not affect the verdict, which is about the spec.
 
 Done when you have read every file that `git diff --stat <main>...HEAD` lists.
 
@@ -123,6 +126,7 @@ Approved spec `<sha>`, verified at `<head sha>`
 **Step definitions read**: <number>
 **Problems**: <what, where as file:line, and why it matters, most serious first>
 **Decisions outside the spec**: <behavior in the code that no rule or scenario describes>
+**One-way changes**: <what reverting the code would not undo>
 **Code quality**: <breaches of written standards, then design suggestions>
 **Not checked**: <what, and why>
 ```
@@ -140,6 +144,11 @@ Approved spec `<sha>`, verified at `<head sha>`
 - No step or unit test has a fault from step 3, and no answer is hard-coded.
 - No `SPEC.md` target is known to be unmet.
 
-Check the targets in `SPEC.md` where you can, and list those you could not test under **Not checked**. Behavior outside the spec, code quality, and parts marked **Tests only** are for the user to judge and do not change the verdict.
+Check the targets in `SPEC.md` where you can, and list those you could not test under **Not checked**. Behavior outside the spec, code quality, one-way changes, faults in the description, and parts marked **Tests only** are for the user to judge and do not change the verdict.
 
 Post the report as a comment on the change request using the commands in `docs/specbyex.md`, or show it to the user when there is none. Then suggest `spec-retro` to the user in one line, outside the report, for what this session taught.
+
+When the verdict is **Ready for review** and the change request is still a draft:
+
+- **Step 5 found no fault in its description**: offer to mark it ready for review, and end your turn. Do it only after the user agrees in their own message, and only if its latest commit is still the one you verified. In a subagent, return the offer to the session that started you.
+- **Otherwise**: suggest `spec-build` to correct the description first.

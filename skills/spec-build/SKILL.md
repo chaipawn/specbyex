@@ -11,10 +11,10 @@ The approved `.feature` files define what to build and prove when it is done. Th
 
 Read `docs/specbyex.md` for this project's commands. If it is missing, ask the user to run `spec-setup` and stop.
 
-Find the `Approved spec: <sha>` line in the change request description, or in what the user told you. With no change request, look for the latest one in the branch's commits, where `<main>` is the up-to-date main branch, such as `origin/main`:
+Find the `Approved spec: <sha>` line in the change request description, or in what the user told you. With no change request, look for the latest one among the first lines of the branch's commit messages, where `<main>` is the up-to-date main branch, such as `origin/main`:
 
 ```
-git log -1 --grep='^Approved spec: ' --format=%B <main>..HEAD
+git log --format=%s <main>..HEAD | grep -m 1 '^Approved spec: '
 ```
 
 Run git commands from the repository root (`git rev-parse --show-toplevel`): in a subfolder, a path can match nothing and make a changed spec look unchanged. Then compare:
@@ -33,15 +33,16 @@ When the user wants to fix what `spec-verify` found, read [FIX.md](FIX.md) now a
 
 ## 2. Take one task
 
-Read the feature's `.feature` files and its `SPEC.md`. Then look for a plan: the issue that the change request closes, or `specs/<feature>/PLAN.md`.
+Read the feature's `.feature` files and its `SPEC.md`. Read the messages of this branch's commits too, with `git log <main>..HEAD`: they hold what earlier sessions decided. Then look for a plan: the issue that the change request closes, or `specs/<feature>/PLAN.md`.
 
 **Without a plan**, treat each `Rule` as a task, in file order.
 
-**With a plan**, read it and follow its approach. If the approach does not work, stop and tell the user what failed and what you propose instead. Each task names the scenarios it delivers:
+**With a plan**, read it and follow its approach. If the approach does not work, stop and tell the user what failed and what you propose instead. Each task names the scenarios it delivers, a check, or both:
 
 - Match what the user typed against this plan's tasks. Read them from their source, never from memory or from another numbered list. If it fits several or none, ask: "task 2" can be the second task or issue #2.
 - If the user named no task, take the first open one that is not blocked.
-- Take a task only when it is open, its scenarios are in this feature, and every task it depends on is done. Otherwise tell the user why, or which one comes first, and stop.
+- Take a task only when it is open, any scenarios it names are in this feature, and every task it depends on is done. Otherwise tell the user why, or which one comes first, and stop.
+- When a task names neither scenarios nor a check, use the `SPEC.md` target it is about. If there is none, recommend a check and ask the user before building.
 
 Say the task's title and its feature before you start.
 
@@ -52,11 +53,13 @@ Say the task's title and its feature before you start.
 
 Run the scenarios once and note which pass now. That is your baseline.
 
-Done when you can list this task's scenarios, nothing it depends on is still open, and every uncommitted file is accounted for.
+Done when you can list this task's scenarios or name its check, nothing it depends on is still open, and every uncommitted file is accounted for.
 
 ## 3. Red
 
 Take the task's scenarios one at a time through steps 3 and 4. A `Scenario Outline` counts as one, and is red when at least one of its rows is.
+
+When the task has a check, run it before changing anything and note the result. A target should fail or show its current value. Groundwork may have nothing that fails: its check is that the baseline and the other tests still pass. Do not invent a test that only restates the code. A task without scenarios continues at step 4.
 
 Write the scenario's step definitions, then run it. It is red only when its `Then` fails on an assertion because **the behavior is missing**. A failure from a typo, bad setup, or an undefined step does not count.
 
@@ -70,11 +73,11 @@ Step definitions are thin translations:
 - Business rules and calculations live in production code only.
 - Control time, randomness, and external services at the system's edge.
 
-Done when you have seen this scenario's `Then` fail on an assertion.
+Done when you have seen this scenario's `Then` fail on an assertion, or noted the first result of the check when there are no scenarios.
 
 ## 4. Green
 
-Write the least production code that makes the scenario pass, following the project's conventions.
+Write the least production code that makes the scenario, or the task's check, pass, following the project's conventions.
 
 Detailed logic that the key examples leave out gets unit tests:
 
@@ -88,12 +91,18 @@ Done when every scenario in the task has gone from red to green, and you have se
 
 ## 5. Check and commit
 
-- This task's scenarios pass, and so does everything in the baseline.
+- This task's scenarios and its check pass, and so does everything in the baseline.
 - All other tests, linters, and type checks pass. Scenarios of tasks not built yet are the only failures allowed.
 - Change what an existing test expects only when the approved spec changes it. Delete or skip one only when its behavior is gone, or when a scenario or a new test at the public interface checks the same thing. When one fails for any other reason, fix the code.
 - The diff from step 1 is still empty for this feature.
 
-Commit the task on its own, with its issue number when it has one. Afterwards, `git status --porcelain` shows nothing that belongs to the task.
+Commit the task on its own, with its issue number when it has one. Later sessions cannot see this chat, so put in the message:
+
+- Each scenario delivered, with the line that showed it failing
+- The task's check, with its result before and after
+- Each decision the spec does not cover, with its reason
+
+Leave out what the diff shows, and any secret or personal data: a pushed message cannot be taken back. Afterwards, `git status --porcelain` shows nothing that belongs to the task.
 
 Add new commits only. Never amend, rebase, or force push this branch: that can remove the approved commit, and the approval check then fails in other clones.
 
@@ -101,11 +110,17 @@ Using the commands in `docs/specbyex.md`, push when there is a change request, t
 
 ## 6. Bring in the main branch
 
-When no scenarios are left to build, fetch and merge the latest main branch, the one the change request targets. Run **Verify everything** again, fix what the merge broke, commit, and push when there is a change request.
+When no task is left to build, fetch and merge the latest main branch, the one the change request targets. Run **Verify everything** again, fix what the merge broke, commit, and push when there is a change request.
 
 If the merge changes or conflicts with this feature's `.feature` files, follow **When the spec looks wrong**.
 
 Done when the branch contains the latest main branch, everything passes, and the diff from step 1 is still empty for this feature.
+
+## 7. Describe the change
+
+Until now, the change request description covers only the spec. Read [CHANGE-REQUEST.md](CHANGE-REQUEST.md) and rewrite it. With no change request, show the user the text instead.
+
+Done when the description, read back with the command in `docs/specbyex.md`, has the same `Approved spec` line as before, its closing line if it had one, and the summary, evidence, and merge danger.
 
 ## When the spec looks wrong
 
@@ -119,6 +134,6 @@ Wait for their decision. After an approved change, commit the `.feature` file al
 
 ## Report
 
-List the scenarios that went from red to green with the command output that shows it, the scenarios still to build, each existing test you changed, skipped, or deleted with the rule or new test that justifies it, and any decision you made that the spec does not cover. When none are left, suggest `spec-verify`. When the tasks the user asked for are done, also suggest `spec-retro` in one line, for what this session taught.
+List the scenarios that went from red to green with the command output that shows it, each check with its result before and after, the scenarios still to build, each existing test you changed, skipped, or deleted with the rule or new test that justifies it, and any decision you made that the spec does not cover. When no task is left, suggest `spec-verify`. When the tasks the user asked for are done, also suggest `spec-retro` in one line, for what this session taught.
 
 When you stop in the middle of a task, also name the task, the uncommitted files, what still fails, and the next step.

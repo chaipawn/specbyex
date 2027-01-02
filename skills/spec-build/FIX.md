@@ -19,6 +19,7 @@ Done when every problem in the report is reproduced, or listed as not reproduced
 - **Dishonest step or unit test, or hard-coded answer**: make the step, the test, or the code honest.
 - **Rule not built**: build it through steps 2 to 4 of `SKILL.md`.
 - **Branch behind the main branch**: step 6 of `SKILL.md` covers it.
+- **Wrong or missing claim in the description**: step 7 of `SKILL.md` covers it.
 - **Anything else**: fix the cause, then run the check that showed it.
 
 After fixing a step or test, or adding one or an example, break what it checks, see it fail on an assertion or with the error the rule is about, and undo the break. Step 4 of `SKILL.md` says how to write a unit test.
@@ -27,4 +28,4 @@ Done when no reproduced problem can be reproduced any more.
 
 ## 3. Finish
 
-Follow steps 5 and 6 of `SKILL.md`. Report each problem with its fix and the output that shows it. Then suggest `spec-verify` in a new session, because the old report is about an older commit. Also suggest `spec-retro` in one line, for what this session taught.
+Follow steps 5 to 7 of `SKILL.md`. In the commit message, name each problem with the line that showed it. Report each problem with its fix and the output that shows it. Then suggest `spec-verify` in a new session, because the old report is about an older commit. If only the description changed, say instead that the report still stands. Also suggest `spec-retro` in one line, for what this session taught.

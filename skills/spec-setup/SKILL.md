@@ -14,6 +14,7 @@ Find out, without asking the user:
 - Languages, package manager, test runner, and the existing commands for tests, linters, and type checks
 - Any Gherkin runner or `.feature` files already in use
 - `git remote -v`, and whether that provider's CLI is installed and can read this repository
+- A template for change request descriptions, such as `pull_request_template.md` or a file in `merge_request_templates/`
 - Whether `docs/specbyex.md`, `AGENTS.md`, or `CLAUDE.md` exists
 
 ## 2. Agree on the choices
@@ -73,6 +74,7 @@ Settings for the specbyex skills.
 
 - One branch and one change request per change. Branch name: `feat/<name>`.
 - The change request opens as a draft holding only the spec. Its description records `Approved spec: <sha>`.
+- Change request template: `<path, or none>`
 - After approval, the plan goes in a parent issue, with one task issue per task.
 - A change too big for one review is split into smaller specs.
 

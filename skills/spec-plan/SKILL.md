@@ -13,10 +13,10 @@ This skill ends when the approved plan is recorded. Building belongs to `spec-bu
 
 Read `docs/specbyex.md` for this project's commands. Run git commands from the repository root (`git rev-parse --show-toplevel`): in a subfolder, a path can match nothing and make a changed spec look unchanged.
 
-Find `Approved spec: <sha>` in the change request description, or in what the user told you. With no change request, look for the latest one in the branch's commits, where `<main>` is the up-to-date main branch, such as `origin/main`:
+Find `Approved spec: <sha>` in the change request description, or in what the user told you. With no change request, look for the latest one among the first lines of the branch's commit messages, where `<main>` is the up-to-date main branch, such as `origin/main`:
 
 ```
-git log -1 --grep='^Approved spec: ' --format=%B <main>..HEAD
+git log --format=%s <main>..HEAD | grep -m 1 '^Approved spec: '
 ```
 
 Check that `git diff <sha> -- ':/specs/**/*.feature'` is empty for this feature. When git cannot find `<sha>`, run `git fetch origin <sha>`: a plain fetch skips a commit that is on no branch. If it is still missing, treat it as no approval. Never record another commit in its place unless the user approves the spec again.
@@ -54,8 +54,8 @@ Done when you have matched the scenario list from the `.feature` files against t
 Show the user:
 
 - **Approach**: a few sentences, with any lasting decision and its reason
-- **Tasks**: a numbered list with title, scenarios, and what each depends on
-- **Risks**, and assumptions the user has not confirmed
+- **Tasks**: a numbered list with title, scenarios, its check when it has one, and what each depends on
+- **Risks**: first each task that reverting the code would not undo, why, and a safer order if there is one, such as adding the new column before dropping the old. Then other risks, and assumptions the user has not confirmed.
 
 If the plan shows that the spec is missing a rule or contradicts itself, propose the change as Gherkin. It needs its own approval through `spec-write` before you continue.
 
@@ -66,8 +66,8 @@ Ask for approval and end your turn. Create nothing until the user approves in th
 Use the commands in `docs/specbyex.md`:
 
 - **Three or more tasks**: a parent issue holding the plan, and one task issue under it per task, created in dependency order so each can link to the tasks it depends on.
-- **One or two tasks**: a single issue with a checklist.
-- **No git provider**: `specs/<feature>/PLAN.md`, with the approach and the tasks as a checklist, committed on the spec branch. Leave out the approved commit: the branch already records it, and a copy would go out of date. The last task deletes the file.
+- **One or two tasks**: a single issue holding the plan, with the tasks as a checklist, each with its scenarios and check.
+- **No git provider**: `specs/<feature>/PLAN.md`, with the approach, the risks, and the same checklist, committed on the spec branch. Leave out the approved commit: the branch already records it, and a copy would go out of date. The last task deletes the file.
 
 Parent issue:
 
@@ -92,8 +92,11 @@ Task:
 <task issues that must be closed first; omit when there are none or the provider links them>
 
 ## Delivers
-- Rule: <rule title>
+- Rule: <rule title; omit this section when the task has no scenarios>
   - <scenario title>
+
+## Check
+<command and expected result; omit when the scenarios are the only check>
 
 ## Notes
 <what the builder needs that the spec and code do not show; omit when empty>

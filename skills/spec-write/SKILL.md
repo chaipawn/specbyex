@@ -67,7 +67,7 @@ Done when every rule and example agreed in step 3 appears exactly once.
 
 ## 6. Ask for approval, then stop
 
-Commit the spec files alone. Open a draft change request (pull or merge request) using the commands in `docs/specbyex.md`.
+Commit the spec files alone. Open a draft change request (pull or merge request) using the commands in `docs/specbyex.md`. When that file names a template for its description, or says nothing about one and the repository has one, keep the template's headings. Fill in what the spec settles, and write "Not built yet" under the rest.
 
 Give the user:
 

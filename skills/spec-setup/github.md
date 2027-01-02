@@ -2,8 +2,8 @@ GitHub, using the `gh` CLI. A change request is a pull request.
 
 - **Open a draft change request**: `git push -u origin <branch>`, then `gh pr create --draft --title "<title>" --body-file <file>`
 - **Push new commits**: `git push`
-- **Read a change request**: `gh pr view <number> --json title,body,comments,headRefOid,baseRefName`
-- **Update its description**: `gh pr edit <number> --body-file <file>`
+- **Read a change request**: `gh pr view <number> --json title,body,comments,headRefOid,baseRefName,isDraft`
+- **Update its description**: `gh pr edit <number> --body-file <file>`, with `--attach <image>` for each image the text refers to
 - **Comment on it**: `gh pr comment <number> --body-file <file>`
 - **Mark it ready for review**: `gh pr ready <number>`
 - **Create an issue**: `gh issue create --title "<title>" --body-file <file>`
